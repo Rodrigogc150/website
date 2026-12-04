@@ -68,7 +68,7 @@ export const t: Strings = {
     items: [
       { period: '2026 – presente', title: 'Dissertação em IA explicável', place: 'Mestrado · UTAD', text: 'Avaliação comparativa de técnicas de explicabilidade orientadas ao utilizador, aplicadas à deteção de ameaças em tráfego de rede.' },
       { period: '2025 – presente', title: 'Mestrado em Engenharia e Ciência de Dados', place: 'Universidade de Trás-os-Montes e Alto Douro', text: 'Deep learning, machine learning, business intelligence, sistemas multiagente e algoritmos.' },
-      { period: 'Concluída em 2025', title: 'Licenciatura em Engenharia Informática', place: 'Universidade de Trás-os-Montes e Alto Douro', text: 'Desenvolvimento de software, sistemas distribuídos, interação pessoa-computador e automação de processos.' },
+      { period: '2022 – 2025', title: 'Licenciatura em Engenharia Informática', place: 'Universidade de Trás-os-Montes e Alto Douro', text: 'Desenvolvimento de software, sistemas distribuídos, interação pessoa-computador e automação de processos.' },
     ],
   },
 };
