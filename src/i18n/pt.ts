@@ -82,7 +82,7 @@ export const t: Strings = {
         period: '2022 – 2026',
         title: 'Licenciatura em Engenharia Informática',
         place: 'Universidade de Trás-os-Montes e Alto Douro',
-        text: 'Formação completa em engenharia de software, sistemas e dados (180 ECTS), com uma base sólida em matemática e estatística.',
+        text: 'Formação completa em engenharia de software, sistemas e dados, com uma base sólida em matemática e estatística.',
         areas: [
           { name: 'Programação', courses: 'Programação Orientada a Objetos, Algoritmia e Estruturas de Dados, Compiladores' },
           { name: 'Engenharia de software e web', courses: 'Engenharia de Software, Engenharia Web, Interação Pessoa-Computador' },
