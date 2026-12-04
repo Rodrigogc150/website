@@ -82,7 +82,7 @@ export const t: Strings = {
         period: '2022 – 2026',
         title: 'BSc in Computer Engineering',
         place: 'University of Trás-os-Montes and Alto Douro',
-        text: 'A complete grounding in software engineering, systems and data, with a solid base in mathematics and statistics.',
+        text: 'A foundation in software engineering, systems and data, where Artificial Intelligence became my focus.',
         areas: [
           { name: 'Programming', courses: 'Object-Oriented Programming, Algorithms and Data Structures, Compilers' },
           { name: 'Software and web engineering', courses: 'Software Engineering, Web Engineering, Human-Computer Interaction' },
