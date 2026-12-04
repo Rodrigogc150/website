@@ -79,3 +79,8 @@ test('contact section shows LinkedIn and GitHub with logo and name', () => {
     }
   }
 });
+
+test('contact form carries the Web3Forms access key', () => {
+  assert.match(page('index.html'), /data-key="22060162-ebec-4c85-99b7-b01d08c4f3e8"/);
+  assert.match(page('en/index.html'), /data-key="22060162-ebec-4c85-99b7-b01d08c4f3e8"/);
+});

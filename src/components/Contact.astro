@@ -2,6 +2,7 @@
 import SectionHead from './SectionHead.astro';
 import { getStrings, type Lang } from '../i18n';
 import { cvHref } from '../lib/cv';
+import { WEB3FORMS_KEY } from '../lib/config';
 import { linkedinPath, githubPath } from './icons';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const { contact: t, ids, hero } = getStrings(lang);
 const email = 'geral@rodrigogarciacardoso.com';
-const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const key = WEB3FORMS_KEY;
 const cv = cvHref(lang);
 ---
 <section id={ids.contact} class="section">
