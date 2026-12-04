@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { getStrings, type Lang } from '../i18n';
+import { getStrings, homePath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -8,6 +8,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getStrings(lang);
+const site = 'https://rodrigogarciacardoso.com';
+const self = new URL(homePath(lang), site).href;
+const pt = new URL(homePath('pt'), site).href;
+const en = new URL(homePath('en'), site).href;
+const other = lang === 'en' ? { hreflang: 'pt-PT', href: pt } : { hreflang: 'en', href: en };
+const og = new URL('/og.png', site).href;
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
@@ -17,6 +23,19 @@ const t = getStrings(lang);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={self} />
+    <link rel="alternate" hreflang={other.hreflang} href={other.href} />
+    <link rel="alternate" hreflang={t.htmlLang} href={self} />
+    <link rel="alternate" hreflang="x-default" href={pt} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={self} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'pt_PT'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#121212" />
     <slot name="head" />
