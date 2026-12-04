@@ -57,7 +57,7 @@ export const t: Strings = {
       { icon: 'web', title: 'Websites', text: 'Sites rápidos, bonitos e fáceis de atualizar, pensados para trazer clientes e funcionar bem no telemóvel.', proof: 'Este site é um exemplo do que faço.' },
       { icon: 'app', title: 'Apps', text: 'Aplicações web à medida, com contas de utilizador, reservas, gestão de dados e um design acessível.', proof: 'Acessibilidade avaliada segundo as WCAG (Lighthouse 92).' },
       { icon: 'auto', title: 'Automação de processos', text: 'Robôs que tratam das tarefas repetitivas: faturas, emails, introdução de dados no ERP e leitura de documentos.', proof: '−81% de tempo por tarefa e zero erros.' },
-      { icon: 'ai', title: 'Soluções de IA', text: 'Assistentes, classificação automática de documentos e previsões a partir dos dados do seu negócio.', proof: 'A minha especialidade no mestrado.' },
+      { icon: 'ai', title: 'Soluções de IA', text: 'Assistentes, classificação automática de documentos e previsões a partir dos dados do seu negócio.', proof: 'Modelos explicáveis: sabe sempre porque é que a IA decidiu.' },
     ],
     offerTitle: 'Conversa inicial gratuita',
     offerText: 'Conte-me como funciona hoje o seu processo. Eu digo-lhe o que pode ser melhorado, sem compromisso.',

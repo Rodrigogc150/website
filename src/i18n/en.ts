@@ -57,7 +57,7 @@ export const t: Strings = {
       { icon: 'web', title: 'Websites', text: 'Fast, good-looking websites that are easy to update, built to bring in customers and work well on mobile.', proof: 'This website is an example of my work.' },
       { icon: 'app', title: 'Apps', text: 'Custom web applications with user accounts, bookings, data management and accessible design.', proof: 'Accessibility evaluated against WCAG (Lighthouse 92).' },
       { icon: 'auto', title: 'Process automation', text: 'Robots that handle repetitive work: invoices, emails, ERP data entry and document reading.', proof: '−81% time per task and zero errors.' },
-      { icon: 'ai', title: 'AI solutions', text: 'Assistants, automatic document classification and forecasts built from your business data.', proof: 'My specialisation in the MSc.' },
+      { icon: 'ai', title: 'AI solutions', text: 'Assistants, automatic document classification and forecasts built from your business data.', proof: 'Explainable models: you always know why the AI decided.' },
     ],
     offerTitle: 'Free first conversation',
     offerText: "Tell me how your process works today and I'll tell you what can be improved, with no commitment.",
