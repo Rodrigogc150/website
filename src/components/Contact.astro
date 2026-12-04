@@ -2,6 +2,7 @@
 import SectionHead from './SectionHead.astro';
 import { getStrings, type Lang } from '../i18n';
 import { cvHref } from '../lib/cv';
+import { linkedinPath, githubPath } from './icons';
 
 interface Props {
   lang: Lang;
@@ -19,8 +20,18 @@ const cv = cvHref(lang);
       <SectionHead num="04" title={t.title} lead={t.lead} />
       <ul class="direct reveal">
         <li><a href={`mailto:${email}`}>{email}</a></li>
-        <li><a href="https://www.linkedin.com/in/rodrigo-cardoso-3580542a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://github.com/Rodrigogc150" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li>
+          <a class="with-icon" href="https://www.linkedin.com/in/rodrigo-cardoso-3580542a0/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={linkedinPath} /></svg>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a class="with-icon" href="https://github.com/Rodrigogc150" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={githubPath} /></svg>
+            GitHub
+          </a>
+        </li>
         {cv && <li><a href={cv} download>{hero.cv}</a></li>}
       </ul>
     </div>
@@ -93,6 +104,8 @@ const cv = cvHref(lang);
   .direct { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
   .direct a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
   .direct a:hover { color: var(--accent); border-color: var(--accent); }
+  .with-icon { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .with-icon svg { flex-shrink: 0; }
   .form { display: flex; flex-direction: column; gap: 1.1rem; padding: 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
   label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--text-2); }

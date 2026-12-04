@@ -67,3 +67,15 @@ test('submitContact silently drops spam (honeypot filled) without calling fetch'
   assert.deepEqual(res, { ok: true });
   assert.equal(called, false);
 });
+
+test('contact section shows LinkedIn and GitHub with logo and name', () => {
+  for (const [p, id] of [['index.html', 'contacto'], ['en/index.html', 'contact']]) {
+    const s = section(page(p), id);
+    for (const name of ['LinkedIn', 'GitHub']) {
+      const link = s.match(new RegExp(`<a[^>]*href="[^"]*${name === 'LinkedIn' ? 'linkedin' : 'github'}\\.com[^"]*"[^>]*>([\\s\\S]*?)</a>`));
+      assert.ok(link, `missing ${name} link`);
+      assert.match(link[1], /<svg[^>]*fill="currentColor"/);
+      assert.match(link[1].replace(/<[^>]+>/g, ''), new RegExp(name));
+    }
+  }
+});
