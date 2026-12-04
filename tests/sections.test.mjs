@@ -50,7 +50,7 @@ test('BSc milestone details the course areas and highlights, in both languages',
   for (const s of [pt, en]) {
     assert.ok((s.match(/<li[^>]*class="[^"]*journey-area/g) ?? []).length >= 4, 'expected at least 4 course areas');
     assert.match(s, /2022 – 2026/);
-    assert.match(s, /19/);
+    assert.doesNotMatch(s, /journey-highlight|class="highlights"/);
   }
   assert.match(pt, /Compiladores/);
   assert.match(pt, /Redes de Dados/);

@@ -80,7 +80,6 @@ export const t: Strings = {
           { name: 'Systems and networks', courses: 'Operating Systems, Distributed Systems, Data Networks I and II, Computer Systems, Computer Graphics' },
           { name: 'Mathematics', courses: 'Linear Algebra, Mathematical Analysis I and II, Discrete Mathematics, Computational Methods in Engineering' },
         ],
-        highlights: 'Highlights: Artificial Intelligence (19/20), Object-Oriented Programming (17/20) and Computer Engineering Project (17/20).',
       },
     ],
   },

@@ -80,7 +80,6 @@ export const t: Strings = {
           { name: 'Sistemas e redes', courses: 'Sistemas Operativos, Sistemas Distribuídos, Redes de Dados I e II, Sistemas Computacionais, Computação Gráfica' },
           { name: 'Matemática', courses: 'Álgebra Linear, Análise Matemática I e II, Matemática Discreta, Métodos Computacionais em Engenharia' },
         ],
-        highlights: 'Destaques: Inteligência Artificial (19 valores), Programação Orientada a Objetos (17) e Projeto em Engenharia Informática (17).',
       },
     ],
   },
