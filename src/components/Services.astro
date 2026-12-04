@@ -1,0 +1,60 @@
+---
+import SectionHead from './SectionHead.astro';
+import { getStrings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { services: t, ids } = getStrings(lang);
+const icons = {
+  web: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/>',
+  app: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+  auto: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/>',
+  ai: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4z"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+};
+---
+<section id={ids.services} class="section">
+  <div class="container">
+    <SectionHead num="02" title={t.title} lead={t.lead} />
+    <div class="grid">
+      {t.items.map((s) => (
+        <article class="service reveal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[s.icon]} />
+          <h3>{s.title}</h3>
+          <p class="text">{s.text}</p>
+          <p class="proof">{s.proof}</p>
+        </article>
+      ))}
+    </div>
+    <div class="offer reveal">
+      <div>
+        <h3>{t.offerTitle}</h3>
+        <p>{t.offerText}</p>
+      </div>
+      <a class="btn btn-primary" href={`#${ids.contact}`}>{t.cta} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+  .service {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    padding: 1.75rem 1.5rem; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color 0.25s;
+  }
+  .service:hover { border-color: rgba(212, 175, 97, 0.45); }
+  .icon { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: 1.2rem; }
+  .text { color: var(--text-2); font-size: 0.93rem; }
+  .proof { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--accent); }
+  .offer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+    margin-top: 1.75rem; padding: 2rem; border: 1px solid rgba(212, 175, 97, 0.35); border-radius: var(--radius);
+  }
+  .offer h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+  .offer p { color: var(--text-2); max-width: 52ch; }
+</style>

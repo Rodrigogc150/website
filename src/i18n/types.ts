@@ -27,4 +27,16 @@ export interface Strings {
   };
   footer: { rights: string };
   projects: { title: string; lead: string; code: string };
+  services: {
+    title: string;
+    lead: string;
+    items: { icon: 'web' | 'app' | 'auto' | 'ai'; title: string; text: string; proof: string }[];
+    offerTitle: string;
+    offerText: string;
+    cta: string;
+  };
+  journey: {
+    title: string;
+    items: { period: string; title: string; place: string; text: string }[];
+  };
 }

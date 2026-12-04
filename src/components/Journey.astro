@@ -1,0 +1,44 @@
+---
+import SectionHead from './SectionHead.astro';
+import { getStrings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { journey: t, ids } = getStrings(lang);
+---
+<section id={ids.journey} class="section">
+  <div class="container">
+    <SectionHead num="03" title={t.title} />
+    <ol class="timeline">
+      {t.items.map((item) => (
+        <li class="journey-item reveal">
+          <p class="period">{item.period}</p>
+          <div>
+            <h3>{item.title}</h3>
+            <p class="place">{item.place}</p>
+            <p class="text">{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .journey-item {
+    display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2rem;
+    padding-block: 1.75rem; border-top: 1px solid var(--line);
+  }
+  .journey-item:last-child { border-bottom: 1px solid var(--line); }
+  .period { color: var(--accent); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  h3 { font-size: 1.25rem; }
+  .place { color: var(--text-2); font-size: 0.9rem; margin-top: 0.25rem; }
+  .text { color: var(--text-2); margin-top: 0.75rem; max-width: 62ch; }
+  @media (max-width: 720px) {
+    .journey-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
