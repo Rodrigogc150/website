@@ -5,7 +5,7 @@ export const t: Strings = {
   meta: {
     title: 'Rodrigo Garcia Cardoso · Artificial Intelligence and Data Science',
     description:
-      'Computer engineer and MSc student in Data Science and Engineering. Explainable AI for cybersecurity, plus websites, apps and automation for businesses.',
+      'Computer engineer and MSc student in Data Science and Engineering. Artificial Intelligence, data, and the development of websites, apps and automation for businesses.',
   },
   ids: { projects: 'projects', services: 'services', journey: 'journey', contact: 'contact' },
   nav: {
@@ -31,7 +31,7 @@ export const t: Strings = {
   },
   contact: {
     title: "Let's talk",
-    lead: "Have a project, an idea or an opportunity? Write to me and I'll usually reply within 48 hours.",
+    lead: "Have a project, an idea or an opportunity? Write to me and I'll reply as soon as I can.",
     name: 'Name',
     email: 'Email',
     topic: 'Topic',
@@ -71,7 +71,7 @@ export const t: Strings = {
         period: '2025 – present',
         title: 'MSc in Data Science and Engineering',
         place: 'University of Trás-os-Montes and Alto Douro',
-        text: 'Specialisation in artificial intelligence, machine learning and data analysis.',
+        text: 'Specialisation in Artificial Intelligence, machine learning and data analysis.',
         areas: [
           { name: 'Artificial Intelligence', courses: 'Machine Learning, Applied Deep Learning, Knowledge-Based AI, Natural Computing' },
           { name: 'Data and analytics', courses: 'Introduction to Computational Thinking and Data Science, Knowledge Discovery from Data, Business Intelligence, Time Series Modelling' },

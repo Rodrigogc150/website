@@ -5,7 +5,7 @@ export const t: Strings = {
   meta: {
     title: 'Rodrigo Garcia Cardoso · Inteligência Artificial e Data Science',
     description:
-      'Engenheiro informático e mestrando em Engenharia e Ciência de Dados. Inteligência Artificial e dados, e sites, apps e automações para empresas.',
+      'Licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados. Inteligência Artificial, dados e desenvolvimento de sites, apps e automações para empresas.',
   },
   ids: { projects: 'projetos', services: 'servicos', journey: 'percurso', contact: 'contacto' },
   nav: {
@@ -23,7 +23,7 @@ export const t: Strings = {
     titleBefore: 'Construo sistemas de IA fáceis de ',
     titleAccent: 'perceber',
     titleAfter: '.',
-    lead: 'Sou engenheiro informático e mestrando em Engenharia e Ciência de Dados na UTAD, com a dissertação em IA explicável aplicada à cibersegurança. Também ajudo empresas a pôr a tecnologia a trabalhar: sites, apps e automações inteligentes.',
+    lead: 'Sou licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados na UTAD, com a dissertação em IA explicável aplicada à cibersegurança. Também ajudo empresas a pôr a tecnologia a trabalhar: sites, apps e automações inteligentes.',
     primary: 'Ver projetos',
     secondary: 'Trabalhar comigo',
     cv: 'Descarregar CV',
@@ -31,7 +31,7 @@ export const t: Strings = {
   },
   contact: {
     title: 'Vamos falar?',
-    lead: 'Tem um projeto, uma ideia ou uma oportunidade? Escreva-me e respondo, normalmente, em menos de 48 horas.',
+    lead: 'Tem um projeto, uma ideia ou uma oportunidade? Escreva-me e respondo assim que possível.',
     name: 'Nome',
     email: 'Email',
     topic: 'Assunto',
@@ -71,7 +71,7 @@ export const t: Strings = {
         period: '2025 – presente',
         title: 'Mestrado em Engenharia e Ciência de Dados',
         place: 'Universidade de Trás-os-Montes e Alto Douro',
-        text: 'Especialização em inteligência artificial, aprendizagem automática e análise de dados.',
+        text: 'Especialização em Inteligência Artificial, aprendizagem automática e análise de dados.',
         areas: [
           { name: 'Inteligência Artificial', courses: 'Aprendizagem Computacional, Aprendizagem Profunda Aplicada, IA Baseada em Conhecimento, Computação Natural' },
           { name: 'Dados e análise', courses: 'Introdução ao Pensamento Computacional e Ciência de Dados, Extração do Conhecimento de Dados, Business Intelligence, Modelação e Séries Temporais' },
