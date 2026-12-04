@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getStrings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getStrings(lang).projects;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section id={t.id} class="section">
+  <div class="container">
+    <SectionHead num="01" title={t.title} lead={t.lead} />
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} lang={lang} codeLabel={t.code} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+</style>

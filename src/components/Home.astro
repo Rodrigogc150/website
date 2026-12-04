@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Projects from './Projects.astro';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -9,5 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 ---
 <Base lang={lang}>
-  <main id="main"></main>
+  <main id="main">
+    <Projects lang={lang} />
+  </main>
 </Base>
