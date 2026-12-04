@@ -53,3 +53,15 @@ test('hero photo is optimised and described', () => {
   assert.match(img, /\.webp"/);
   assert.match(img, /alt="[^"]+"/);
 });
+
+test('footer shows LinkedIn and GitHub as labelled monochrome icons', () => {
+  for (const p of ['index.html', 'en/index.html']) {
+    const footer = page(p).match(/<footer[\s\S]*?<\/footer>/)[0];
+    for (const name of ['LinkedIn', 'GitHub']) {
+      const link = footer.match(new RegExp(`<a[^>]*aria-label="${name}"[^>]*>([\\s\\S]*?)</a>`));
+      assert.ok(link, `missing ${name} icon link`);
+      assert.match(link[1], /<svg[^>]*fill="currentColor"/);
+      assert.doesNotMatch(link[1].replace(/<[^>]+>/g, ''), new RegExp(name));
+    }
+  }
+});
