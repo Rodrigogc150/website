@@ -1,5 +1,6 @@
 ---
 import { getStrings, homePath, type Lang } from '../i18n';
+import Flag from './Flag.astro';
 
 interface Props {
   lang: Lang;
@@ -24,8 +25,8 @@ const links = [
       <ul class="links">
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
-      <a class="lang" href={nav.otherLang.href} hreflang={nav.otherLang.hreflang} lang={nav.otherLang.hreflang} title={nav.otherLang.name}>
-        {nav.otherLang.label}
+      <a class="lang" href={nav.otherLang.href} hreflang={nav.otherLang.hreflang} lang={nav.otherLang.hreflang} title={nav.otherLang.name} aria-label={nav.otherLang.name}>
+        <Flag code={lang === 'en' ? 'pt' : 'gb'} />
       </a>
       <a class="btn btn-primary cta" href={`#${ids.contact}`}>{nav.cta}</a>
     </div>
@@ -60,7 +61,8 @@ const links = [
   .links { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
   .links a, .lang { color: var(--text-2); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
   .links a:hover, .lang:hover { color: var(--text); }
-  .lang { font-weight: 500; letter-spacing: 0.05em; }
+  .lang { display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.2s; }
+  .lang:hover { opacity: 1; }
   .cta { padding: 0.55rem 1rem; font-size: 0.88rem; }
   .toggle { display: none; background: none; border: 0; padding: 0.5rem; cursor: pointer; flex-direction: column; gap: 6px; }
   .toggle span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: transform 0.25s; }

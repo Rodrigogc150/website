@@ -65,3 +65,13 @@ test('footer shows LinkedIn and GitHub as labelled monochrome icons', () => {
     }
   }
 });
+
+test('language switch shows a flag with an accessible name', () => {
+  const pt = page('index.html').match(/<a[^>]*class="lang"[^>]*>([\s\S]*?)<\/a>/);
+  const en = page('en/index.html').match(/<a[^>]*class="lang"[^>]*>([\s\S]*?)<\/a>/);
+  assert.match(pt[0], /aria-label="English"/);
+  assert.match(en[0], /aria-label="Português"/);
+  assert.match(pt[1], /<svg/);
+  assert.match(en[1], /<svg/);
+  assert.equal(pt[1].replace(/<[^>]+>/g, '').trim(), '');
+});
