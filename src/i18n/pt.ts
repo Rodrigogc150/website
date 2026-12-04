@@ -74,7 +74,7 @@ export const t: Strings = {
         text: 'Especialização em inteligência artificial, aprendizagem automática e análise de dados.',
         areas: [
           { name: 'Inteligência Artificial', courses: 'Aprendizagem Computacional, Aprendizagem Profunda Aplicada, IA Baseada em Conhecimento, Computação Natural' },
-          { name: 'Dados e análise', courses: 'Extração do Conhecimento de Dados, Business Intelligence, Modelação e Séries Temporais' },
+          { name: 'Dados e análise', courses: 'Introdução ao Pensamento Computacional e Ciência de Dados, Extração do Conhecimento de Dados, Business Intelligence, Modelação e Séries Temporais' },
           { name: 'Sistemas e investigação', courses: 'Sistemas Multiagente, Metodologias de Investigação e Seminário' },
         ],
       },

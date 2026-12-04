@@ -74,7 +74,7 @@ export const t: Strings = {
         text: 'Specialisation in artificial intelligence, machine learning and data analysis.',
         areas: [
           { name: 'Artificial Intelligence', courses: 'Machine Learning, Applied Deep Learning, Knowledge-Based AI, Natural Computing' },
-          { name: 'Data and analytics', courses: 'Knowledge Discovery from Data, Business Intelligence, Time Series Modelling' },
+          { name: 'Data and analytics', courses: 'Introduction to Computational Thinking and Data Science, Knowledge Discovery from Data, Business Intelligence, Time Series Modelling' },
           { name: 'Systems and research', courses: 'Multi-Agent Systems, Research Methods and Seminar' },
         ],
       },
