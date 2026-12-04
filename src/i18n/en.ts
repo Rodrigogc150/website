@@ -67,7 +67,17 @@ export const t: Strings = {
     title: 'Journey',
     items: [
       { period: '2026 – present', title: 'Dissertation on explainable AI', place: 'MSc · UTAD', text: 'Comparative evaluation of user-oriented explainability techniques applied to threat detection in network traffic.' },
-      { period: '2025 – present', title: 'MSc in Data Science and Engineering', place: 'University of Trás-os-Montes and Alto Douro', text: 'Deep learning, machine learning, business intelligence, multi-agent systems and algorithms.' },
+      {
+        period: '2025 – present',
+        title: 'MSc in Data Science and Engineering',
+        place: 'University of Trás-os-Montes and Alto Douro',
+        text: 'Specialisation in artificial intelligence, machine learning and data analysis.',
+        areas: [
+          { name: 'Artificial Intelligence', courses: 'Machine Learning, Applied Deep Learning, Knowledge-Based AI, Natural Computing' },
+          { name: 'Data and analytics', courses: 'Knowledge Discovery from Data, Business Intelligence, Time Series Modelling' },
+          { name: 'Systems and research', courses: 'Multi-Agent Systems, Research Methods and Seminar' },
+        ],
+      },
       {
         period: '2022 – 2026',
         title: 'BSc in Computer Engineering',
