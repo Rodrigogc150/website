@@ -25,6 +25,21 @@ export interface Strings {
     cv: string;
     photoAlt: string;
   };
+  contact: {
+    title: string;
+    lead: string;
+    name: string;
+    email: string;
+    topic: string;
+    topics: string[];
+    message: string;
+    messageHint: string;
+    send: string;
+    sending: string;
+    success: string;
+    error: string;
+    direct: string;
+  };
   footer: { rights: string };
   projects: { title: string; lead: string; code: string };
   services: {

@@ -1,0 +1,119 @@
+---
+import SectionHead from './SectionHead.astro';
+import { getStrings, type Lang } from '../i18n';
+import { cvHref } from '../lib/cv';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { contact: t, ids, hero } = getStrings(lang);
+const email = 'geral@rodrigogarciacardoso.com';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const cv = cvHref(lang);
+---
+<section id={ids.contact} class="section">
+  <div class="container grid">
+    <div>
+      <SectionHead num="04" title={t.title} lead={t.lead} />
+      <ul class="direct reveal">
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href="https://www.linkedin.com/in/rodrigo-cardoso-3580542a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/Rodrigogc150" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        {cv && <li><a href={cv} download>{hero.cv}</a></li>}
+      </ul>
+    </div>
+
+    <form class="form reveal" data-key={key} data-sending={t.sending} data-success={t.success} novalidate>
+      <div class="row">
+        <label>
+          <span>{t.name}</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>{t.email}</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+      </div>
+      <label>
+        <span>{t.topic}</span>
+        <select name="topic">
+          {t.topics.map((topic) => <option>{topic}</option>)}
+        </select>
+      </label>
+      <label>
+        <span>{t.message}</span>
+        <textarea name="message" rows="6" placeholder={t.messageHint} required></textarea>
+      </label>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn btn-primary" type="submit">{t.send}</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="error" hidden>{t.error} <a href={`mailto:${email}`}>{email}</a>.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { submitContact } from '../scripts/contact.js';
+
+  const form = document.querySelector<HTMLFormElement>('#contacto form, #contact form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const error = form.querySelector<HTMLElement>('.error')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      status.textContent = '';
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? '';
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const { ok } = await submitContact(data, { key: form.dataset.key ?? '' });
+      button.disabled = false;
+      button.textContent = label;
+      if (ok) {
+        form.reset();
+        status.textContent = form.dataset.success ?? '';
+      } else {
+        error.hidden = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; align-items: start; }
+  .direct { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .direct a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+  .direct a:hover { color: var(--accent); border-color: var(--accent); }
+  .form { display: flex; flex-direction: column; gap: 1.1rem; padding: 2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--text-2); }
+  input, select, textarea {
+    font: inherit; font-size: 0.95rem; color: var(--text);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.8rem;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 140px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form .btn { align-self: flex-start; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .status { color: var(--accent); font-size: 0.9rem; min-height: 1.2em; }
+  .error { color: #e8a598; font-size: 0.9rem; }
+  .error a { color: inherit; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; }
+    .form { padding: 1.5rem; }
+  }
+</style>
