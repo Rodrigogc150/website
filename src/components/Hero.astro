@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/rodrigo.jpg';
+import { getStrings, type Lang } from '../i18n';
+import { cvHref } from '../lib/cv';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero, ids } = getStrings(lang);
+const cv = cvHref(lang);
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="copy">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1>{hero.titleBefore}<em>{hero.titleAccent}</em>{hero.titleAfter}</h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`#${ids.projects}`}>{hero.primary} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={`#${ids.contact}`}>{hero.secondary}</a>
+        {cv && <a class="cv-link" href={cv} download>{hero.cv}</a>}
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <Image class="hero-photo" src={photo} alt={hero.photoAlt} widths={[280, 560]} sizes="280px" format="webp" loading="eager" fetchpriority="high" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 8rem) clamp(3.5rem, 8vw, 6rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; align-items: center; }
+  .eyebrow { color: var(--text-2); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); max-width: 15ch; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--text-2); font-size: 1.1rem; max-width: 56ch; margin-top: 1.75rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin-top: 2.25rem; }
+  .cv-link { color: var(--text-2); font-size: 0.92rem; text-underline-offset: 4px; }
+  .cv-link:hover { color: var(--accent); }
+  .photo-wrap { position: relative; width: 280px; }
+  .photo-wrap::before {
+    content: ''; position: absolute; inset: 14px -14px -14px 14px;
+    border: 1px solid var(--accent); border-radius: var(--radius); opacity: 0.6;
+  }
+  .hero-photo { position: relative; width: 280px; height: 280px; object-fit: cover; border-radius: var(--radius); filter: grayscale(0.15); }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .photo-wrap { order: -1; width: 140px; }
+    .hero-photo { width: 140px; height: 140px; }
+    .photo-wrap::before { inset: 8px -8px -8px 8px; }
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+import { getStrings, homePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { nav, ids } = getStrings(lang);
+const links = [
+  { href: `#${ids.projects}`, label: nav.projects },
+  { href: `#${ids.services}`, label: nav.services },
+  { href: `#${ids.journey}`, label: nav.journey },
+  { href: `#${ids.contact}`, label: nav.contact },
+];
+---
+<header class="site-header">
+  <nav class="container nav" aria-label={nav.label}>
+    <a class="brand" href={homePath(lang)}>Rodrigo Garcia Cardoso</a>
+    <button class="toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label={nav.menu}>
+      <span></span><span></span>
+    </button>
+    <div class="menu" id="nav-menu">
+      <ul class="links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <a class="lang" href={nav.otherLang.href} hreflang={nav.otherLang.hreflang} lang={nav.otherLang.hreflang} title={nav.otherLang.name}>
+        {nav.otherLang.label}
+      </a>
+      <a class="btn btn-primary cta" href={`#${ids.contact}`}>{nav.cta}</a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header .toggle');
+  const close = () => {
+    header?.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  };
+  toggle?.addEventListener('click', () => {
+    const open = header?.classList.toggle('open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.site-header .menu a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; }
+  .brand { font-family: var(--font-head); font-weight: 500; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; }
+  .menu { display: flex; align-items: center; gap: 1.75rem; }
+  .links { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .links a, .lang { color: var(--text-2); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+  .links a:hover, .lang:hover { color: var(--text); }
+  .lang { font-weight: 500; letter-spacing: 0.05em; }
+  .cta { padding: 0.55rem 1rem; font-size: 0.88rem; }
+  .toggle { display: none; background: none; border: 0; padding: 0.5rem; cursor: pointer; flex-direction: column; gap: 6px; }
+  .toggle span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: transform 0.25s; }
+
+  @media (max-width: 720px) {
+    .toggle { display: flex; }
+    .menu {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 1.25rem;
+      padding: 1.5rem 1.25rem 2rem; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .links { flex-direction: column; gap: 1.1rem; }
+    .links a { font-size: 1.1rem; color: var(--text); }
+    .open .menu { display: flex; }
+    .open .toggle span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .open .toggle span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  }
+</style>

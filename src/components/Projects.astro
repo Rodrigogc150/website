@@ -9,10 +9,10 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = getStrings(lang).projects;
+const { projects: t, ids } = getStrings(lang);
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section id={t.id} class="section">
+<section id={ids.projects} class="section">
   <div class="container">
     <SectionHead num="01" title={t.title} lead={t.lead} />
     <div class="grid">

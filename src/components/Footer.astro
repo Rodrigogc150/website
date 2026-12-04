@@ -1,0 +1,30 @@
+---
+import { getStrings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { footer, nav } = getStrings(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container row">
+    <p>© {year} Rodrigo Garcia Cardoso. {footer.rights}</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/rodrigo-cardoso-3580542a0/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/Rodrigogc150" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="mailto:geral@rodrigogarciacardoso.com">geral@rodrigogarciacardoso.com</a></li>
+      <li><a href={nav.otherLang.href} hreflang={nav.otherLang.hreflang} lang={nav.otherLang.hreflang}>{nav.otherLang.name}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--text-2); font-size: 0.85rem; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; }
+  a:hover { color: var(--accent); }
+</style>
