@@ -5,7 +5,7 @@ export const t: Strings = {
   meta: {
     title: 'Rodrigo Garcia Cardoso · Inteligência Artificial e Data Science',
     description:
-      'Engenheiro informático e mestrando em Engenharia e Ciência de Dados. IA explicável para cibersegurança, e sites, apps e automações para empresas.',
+      'Engenheiro informático e mestrando em Engenharia e Ciência de Dados. Inteligência Artificial e dados, e sites, apps e automações para empresas.',
   },
   ids: { projects: 'projetos', services: 'servicos', journey: 'percurso', contact: 'contacto' },
   nav: {
@@ -19,11 +19,11 @@ export const t: Strings = {
     otherLang: { label: 'EN', href: '/en/', hreflang: 'en', name: 'English' },
   },
   hero: {
-    eyebrow: 'Inteligência Artificial · Data Science · Cibersegurança',
-    titleBefore: 'Construo sistemas de IA que se ',
-    titleAccent: 'percebem',
+    eyebrow: 'Engenharia Informática · Inteligência Artificial · Data Science · Cibersegurança',
+    titleBefore: 'Construo sistemas de IA fáceis de ',
+    titleAccent: 'perceber',
     titleAfter: '.',
-    lead: 'Sou engenheiro informático e mestrando em Engenharia e Ciência de Dados na UTAD, focado em IA explicável. Também ajudo empresas a pôr a tecnologia a trabalhar: sites, apps e automações inteligentes.',
+    lead: 'Sou engenheiro informático e mestrando em Engenharia e Ciência de Dados na UTAD, com a dissertação em IA explicável aplicada à cibersegurança. Também ajudo empresas a pôr a tecnologia a trabalhar: sites, apps e automações inteligentes.',
     primary: 'Ver projetos',
     secondary: 'Trabalhar comigo',
     cv: 'Descarregar CV',
@@ -68,7 +68,20 @@ export const t: Strings = {
     items: [
       { period: '2026 – presente', title: 'Dissertação em IA explicável', place: 'Mestrado · UTAD', text: 'Avaliação comparativa de técnicas de explicabilidade orientadas ao utilizador, aplicadas à deteção de ameaças em tráfego de rede.' },
       { period: '2025 – presente', title: 'Mestrado em Engenharia e Ciência de Dados', place: 'Universidade de Trás-os-Montes e Alto Douro', text: 'Deep learning, machine learning, business intelligence, sistemas multiagente e algoritmos.' },
-      { period: '2022 – 2025', title: 'Licenciatura em Engenharia Informática', place: 'Universidade de Trás-os-Montes e Alto Douro', text: 'Desenvolvimento de software, sistemas distribuídos, interação pessoa-computador e automação de processos.' },
+      {
+        period: '2022 – 2026',
+        title: 'Licenciatura em Engenharia Informática',
+        place: 'Universidade de Trás-os-Montes e Alto Douro',
+        text: 'Formação completa em engenharia de software, sistemas e dados, com 34 unidades curriculares (180 ECTS).',
+        areas: [
+          { name: 'Programação', courses: 'Procedimental, Orientada a Objetos, Funcional e Multiplataforma; Algoritmia e Estruturas de Dados; Compiladores' },
+          { name: 'Engenharia de software e web', courses: 'Engenharia de Software, Planeamento e Desenvolvimento de Software, Engenharia Web, Aplicações Web e Bases de Dados, Interação Pessoa-Computador, Gestão de Projetos' },
+          { name: 'Dados e IA', courses: 'Inteligência Artificial, Introdução à Ciência dos Dados, Bases de Dados, Sistemas de Informação, Métodos Estatísticos' },
+          { name: 'Sistemas e redes', courses: 'Sistemas Operativos, Sistemas Distribuídos, Redes de Dados I e II, Sistemas Computacionais, Computação Gráfica' },
+          { name: 'Matemática', courses: 'Álgebra Linear, Análise Matemática I e II, Matemática Discreta, Métodos Computacionais em Engenharia' },
+        ],
+        highlights: 'Destaques: Inteligência Artificial (19 valores), Programação Orientada a Objetos (17) e Projeto em Engenharia Informática (17).',
+      },
     ],
   },
 };

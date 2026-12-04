@@ -52,6 +52,13 @@ export interface Strings {
   };
   journey: {
     title: string;
-    items: { period: string; title: string; place: string; text: string }[];
+    items: {
+      period: string;
+      title: string;
+      place: string;
+      text: string;
+      areas?: { name: string; courses: string }[];
+      highlights?: string;
+    }[];
   };
 }

@@ -19,11 +19,11 @@ export const t: Strings = {
     otherLang: { label: 'PT', href: '/', hreflang: 'pt-PT', name: 'Português' },
   },
   hero: {
-    eyebrow: 'Artificial Intelligence · Data Science · Cybersecurity',
+    eyebrow: 'Computer Engineering · Artificial Intelligence · Data Science · Cybersecurity',
     titleBefore: 'I build AI systems you can ',
     titleAccent: 'understand',
     titleAfter: '.',
-    lead: "I'm a computer engineer and MSc student in Data Science and Engineering at UTAD, focused on explainable AI. I also help businesses put technology to work: websites, apps and smart automation.",
+    lead: "I'm a computer engineer and MSc student in Data Science and Engineering at UTAD, with my dissertation on explainable AI for cybersecurity. I also help businesses put technology to work: websites, apps and smart automation.",
     primary: 'See projects',
     secondary: 'Work with me',
     cv: 'Download CV',
@@ -68,7 +68,20 @@ export const t: Strings = {
     items: [
       { period: '2026 – present', title: 'Dissertation on explainable AI', place: 'MSc · UTAD', text: 'Comparative evaluation of user-oriented explainability techniques applied to threat detection in network traffic.' },
       { period: '2025 – present', title: 'MSc in Data Science and Engineering', place: 'University of Trás-os-Montes and Alto Douro', text: 'Deep learning, machine learning, business intelligence, multi-agent systems and algorithms.' },
-      { period: '2022 – 2025', title: 'BSc in Computer Engineering', place: 'University of Trás-os-Montes and Alto Douro', text: 'Software development, distributed systems, human-computer interaction and process automation.' },
+      {
+        period: '2022 – 2026',
+        title: 'BSc in Computer Engineering',
+        place: 'University of Trás-os-Montes and Alto Douro',
+        text: 'A complete grounding in software engineering, systems and data, across 34 courses (180 ECTS).',
+        areas: [
+          { name: 'Programming', courses: 'Procedural, Object-Oriented, Functional and Cross-Platform; Algorithms and Data Structures; Compilers' },
+          { name: 'Software and web engineering', courses: 'Software Engineering, Software Planning and Development, Web Engineering, Web Applications and Databases, Human-Computer Interaction, Project Management' },
+          { name: 'Data and AI', courses: 'Artificial Intelligence, Introduction to Data Science, Databases, Information Systems, Statistical Methods' },
+          { name: 'Systems and networks', courses: 'Operating Systems, Distributed Systems, Data Networks I and II, Computer Systems, Computer Graphics' },
+          { name: 'Mathematics', courses: 'Linear Algebra, Mathematical Analysis I and II, Discrete Mathematics, Computational Methods in Engineering' },
+        ],
+        highlights: 'Highlights: Artificial Intelligence (19/20), Object-Oriented Programming (17/20) and Computer Engineering Project (17/20).',
+      },
     ],
   },
 };
