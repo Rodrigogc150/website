@@ -23,7 +23,7 @@ export const t: Strings = {
     titleBefore: 'Construo sistemas de IA fáceis de ',
     titleAccent: 'perceber',
     titleAfter: '.',
-    lead: 'Licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados na UTAD, com dissertação em Inteligência Artificial explicável aplicada à cibersegurança. Em paralelo, crio websites, aplicações e soluções de automação de processos à medida para empresas.',
+    lead: 'Licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados na UTAD, com dissertação em Inteligência Artificial explicável aplicada à cibersegurança. Desenvolvo também websites, aplicações e soluções de automação de processos.',
     primary: 'Ver projetos',
     secondary: 'Trabalhar comigo',
     cv: 'Descarregar CV',
