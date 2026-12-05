@@ -23,7 +23,7 @@ export const t: Strings = {
     titleBefore: 'Construo sistemas de IA fáceis de ',
     titleAccent: 'perceber',
     titleAfter: '.',
-    lead: 'Sou licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados na UTAD, com a dissertação em IA explicável aplicada à cibersegurança. Também ajudo empresas a pôr a tecnologia a trabalhar: sites, apps e automações inteligentes.',
+    lead: 'Sou licenciado em Engenharia Informática e mestrando em Engenharia e Ciência de Dados na UTAD, com a dissertação em IA explicável aplicada à cibersegurança. Desenvolvo também websites, aplicações e automação de processos à medida para empresas.',
     primary: 'Ver projetos',
     secondary: 'Trabalhar comigo',
     cv: 'Descarregar CV',
@@ -52,7 +52,7 @@ export const t: Strings = {
   },
   services: {
     title: 'Serviços',
-    lead: 'Para empresas e profissionais que querem pôr a tecnologia a trabalhar. Cada projeto é orçamentado à medida, depois de percebermos juntos o que precisa.',
+    lead: 'Para empresas e profissionais que procuram soluções digitais à medida. Cada projeto é orçamentado à medida, depois de percebermos juntos o que precisa.',
     items: [
       { icon: 'web', title: 'Websites', text: 'Sites rápidos, bonitos e fáceis de atualizar, pensados para trazer clientes e funcionar bem no telemóvel.', proof: 'Este site é um exemplo do que faço.' },
       { icon: 'app', title: 'Apps', text: 'Aplicações web à medida, com contas de utilizador, reservas, gestão de dados e um design acessível.', proof: 'Acessibilidade avaliada segundo as WCAG (Lighthouse 92).' },

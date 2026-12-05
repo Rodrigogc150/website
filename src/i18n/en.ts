@@ -23,7 +23,7 @@ export const t: Strings = {
     titleBefore: 'I build AI systems you can ',
     titleAccent: 'understand',
     titleAfter: '.',
-    lead: "I'm a computer engineer and MSc student in Data Science and Engineering at UTAD, with my dissertation on explainable AI for cybersecurity. I also help businesses put technology to work: websites, apps and smart automation.",
+    lead: "I'm a computer engineer and MSc student in Data Science and Engineering at UTAD, with my dissertation on explainable AI for cybersecurity. I also build custom websites, applications and process automation for businesses.",
     primary: 'See projects',
     secondary: 'Work with me',
     cv: 'Download CV',
@@ -52,7 +52,7 @@ export const t: Strings = {
   },
   services: {
     title: 'Services',
-    lead: 'For businesses and professionals who want technology to work for them. Every project is quoted individually, once we understand together what you need.',
+    lead: 'For businesses and professionals looking for tailored digital solutions. Every project is quoted individually, once we understand together what you need.',
     items: [
       { icon: 'web', title: 'Websites', text: 'Fast, good-looking websites that are easy to update, built to bring in customers and work well on mobile.', proof: 'This website is an example of my work.' },
       { icon: 'app', title: 'Apps', text: 'Custom web applications with user accounts, bookings, data management and accessible design.', proof: 'Accessibility evaluated against WCAG (Lighthouse 92).' },
