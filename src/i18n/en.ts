@@ -23,7 +23,7 @@ export const t: Strings = {
     titleBefore: 'I build AI systems you can ',
     titleAccent: 'understand',
     titleAfter: '.',
-    lead: "I'm a computer engineer and MSc student in Data Science and Engineering at UTAD, with my dissertation on explainable AI for cybersecurity. I also build custom websites, applications and process automation for businesses.",
+    lead: "Computer Engineering graduate and MSc student in Data Science and Engineering at UTAD, with a dissertation on explainable Artificial Intelligence for cybersecurity. Alongside this, I build custom websites, applications and process automation solutions for businesses.",
     primary: 'See projects',
     secondary: 'Work with me',
     cv: 'Download CV',
