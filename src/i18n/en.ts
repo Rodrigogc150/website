@@ -68,7 +68,7 @@ export const t: Strings = {
     items: [
       { period: '2026 – present', title: 'Dissertation on explainable AI', place: 'MSc · UTAD', text: 'Comparative evaluation of user-oriented explainability techniques applied to threat detection in network traffic.' },
       {
-        period: '2025 – present',
+        period: '2026 – present',
         title: 'MSc in Data Science and Engineering',
         place: 'University of Trás-os-Montes and Alto Douro',
         text: 'Specialisation in Artificial Intelligence, machine learning and data analysis.',

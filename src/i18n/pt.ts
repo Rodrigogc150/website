@@ -68,7 +68,7 @@ export const t: Strings = {
     items: [
       { period: '2026 – presente', title: 'Dissertação em IA explicável', place: 'Mestrado · UTAD', text: 'Avaliação comparativa de técnicas de explicabilidade orientadas ao utilizador, aplicadas à deteção de ameaças em tráfego de rede.' },
       {
-        period: '2025 – presente',
+        period: '2026 – presente',
         title: 'Mestrado em Engenharia e Ciência de Dados',
         place: 'Universidade de Trás-os-Montes e Alto Douro',
         text: 'Especialização em Inteligência Artificial, aprendizagem automática e análise de dados.',
